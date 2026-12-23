@@ -255,3 +255,6 @@ license texts are available from each crate's source and repository.
 ## Vanish Browser
 
 Vanish Browser application code: MIT License (see `LICENSE.txt`).
+This license covers the Vanish Browser application code only. CEF, Chromium,
+the adblock crate and other third-party components keep their own licenses,
+as listed above and in `CREDITS.html`.

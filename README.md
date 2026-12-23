@@ -54,3 +54,8 @@ CEF's current Windows sandbox requirements need special attention. Starting with
 - Browser security features remain enabled.
 - CEF/Chromium update and vulnerability response processes are documented.
 - Installer, licenses, notices, and third-party attributions are included.
+
+## License
+
+Vanish Browser application code is under the MIT License (see [`LICENSE`](LICENSE)).
+CEF, Chromium, the adblock crate and other third-party components keep their own licenses; see [`docs/release/THIRD_PARTY_NOTICES.md`](docs/release/THIRD_PARTY_NOTICES.md).
