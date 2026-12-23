@@ -1,0 +1,12 @@
+[package]
+name = "vanish-session"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+vanish-core = { path = "../vanish-core" }
+vanish-platform = { path = "../vanish-platform" }
+serde.workspace = true
+serde_json.workspace = true
+getrandom.workspace = true

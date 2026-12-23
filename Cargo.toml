@@ -1,0 +1,42 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/vanish-core",
+    "crates/vanish-platform",
+    "crates/vanish-session",
+    "crates/vanish-filter",
+    "crates/vanish-ui",
+    "crates/vanish-cef",
+    "crates/vanish-app",
+    "crates/vanish-onefile",
+]
+
+[workspace.package]
+version = "0.2.2"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT"
+authors = ["Vanish Browser Project"]
+repository = "https://example.invalid/vanish-browser"
+
+[workspace.dependencies]
+cef = { version = "=158.0.0", features = ["sandbox", "build-util"] }
+adblock = { version = "0.13.10", default-features = false, features = ["embedded-domain-resolver"] }
+ureq = { version = "3.6.0", default-features = false, features = ["rustls"] }
+windows-sys = "0.60.2"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+getrandom = "0.4.4"
+sha2 = "0.11.3"
+tiny_http = "0.12.0"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+strip = "debuginfo"
+panic = "unwind"
+
+[profile.dev]
+# Keep debug builds responsive; CEF wrapper is compiled by CMake, not rustc.
+opt-level = 1

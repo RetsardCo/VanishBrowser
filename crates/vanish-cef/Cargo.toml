@@ -1,0 +1,20 @@
+[package]
+name = "vanish-cef"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+cef.workspace = true
+vanish-core = { path = "../vanish-core" }
+vanish-platform = { path = "../vanish-platform" }
+vanish-session = { path = "../vanish-session" }
+vanish-filter = { path = "../vanish-filter" }
+vanish-ui = { path = "../vanish-ui" }
+serde_json.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { workspace = true, features = [
+  "Win32_Foundation", "Win32_UI_WindowsAndMessaging", "Win32_UI_Shell",
+  "Win32_Storage_FileSystem", "Win32_System_Threading", "Win32_System_LibraryLoader",
+] }

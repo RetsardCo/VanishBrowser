@@ -1,0 +1,39 @@
+[package]
+name = "vanish-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+build = "build.rs"
+
+[lib]
+crate-type = ["cdylib"]
+
+[[bin]]
+name = "vanish-browser"
+path = "src/main.rs"
+
+[features]
+default = ["sandbox"]
+sandbox = ["cef/sandbox"]
+
+[dependencies]
+cef.workspace = true
+vanish-core = { path = "../vanish-core" }
+vanish-platform = { path = "../vanish-platform" }
+vanish-session = { path = "../vanish-session" }
+vanish-filter = { path = "../vanish-filter" }
+vanish-ui = { path = "../vanish-ui" }
+vanish-cef = { path = "../vanish-cef" }
+serde_json.workspace = true
+tiny_http.workspace = true
+# Local self-signed TLS test server (selftest only).
+rustls = { version = "0.23.49", default-features = false, features = ["ring", "std", "tls12"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { workspace = true, features = [
+  "Win32_Foundation", "Win32_UI_WindowsAndMessaging", "Win32_UI_Shell",
+  "Win32_Storage_FileSystem", "Win32_System_Threading", "Win32_System_LibraryLoader",
+] }
+
+[target.'cfg(windows)'.build-dependencies]
+winres = "0.1.12"

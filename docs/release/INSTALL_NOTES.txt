@@ -1,0 +1,68 @@
+Vanish Browser 0.2.2 - Install notes
+====================================
+
+Vanish Browser is a Windows 11 x64 desktop browser with independent,
+disposable sessions. Nothing stays. Nothing follows.
+
+What Vanish does
+- Each session has its own memory-only browser storage. Two sessions cannot
+  see each other's cookies, local storage, IndexedDB, cache or service workers.
+- Closing a session deletes its folder. Vanish verifies the folder is gone.
+- Closing Vanish deletes every remaining session folder.
+- Chromium runs with its sandbox on and certificate checks on.
+- Ad and tracker filtering uses the adblock-rust engine with EasyList,
+  EasyPrivacy and Peter Lowe's list, downloaded over HTTPS.
+- YouTube video ads are skipped by an in-page ad skipper (like Brave), plus
+  small built-in rules for YouTube ad endpoints. Hiding ads inside the player
+  depends on YouTube's page code and may stop working when YouTube changes it.
+- Video and audio playback: the engine includes the H.264, AAC and HEVC codecs
+  (same as Google Chrome), so MP4 and HLS video play. H.264, AAC and HEVC are
+  covered by patents in many countries. DRM content (Widevine) is not included.
+- The address bar has a search engine picker: Google, DuckDuckGo, Bing, Brave
+  Search, Startpage and Yahoo.
+- No telemetry, no accounts, no sync, no remote debugging.
+
+What Vanish does not do
+- Vanish is not a VPN or anonymity network.
+- Vanish does not promise forensic erasure. Windows, network devices, security
+  software, DNS caches and downloaded files you saved can keep information
+  outside Vanish's control.
+- Filter lists and their updates need an internet connection. The lists are
+  downloaded from their official HTTPS sources.
+
+Runtime data
+- Temporary runtime folders live in %LOCALAPPDATA%\Vanish\Runtime.
+- If Chromium still holds files at exit, the folder stays and Vanish removes it
+  at the next start.
+- Saved downloads are kept in the folder you choose. Uninstall does not delete
+  them.
+
+Install (one click, no administrator rights)
+1. Extract the win64 zip to any folder.
+2. Double-click "Install Vanish Browser.cmd".
+   The script copies Vanish to %LOCALAPPDATA%\Programs\Vanish Browser and
+   creates a Start Menu shortcut.
+   Command line: powershell -ExecutionPolicy Bypass -File install.ps1
+   Options: -InstallDir <path>, -DesktopShortcut
+3. Start Vanish Browser from the Start Menu.
+4. To remove: run install.ps1 -Uninstall (or use Settings > Apps).
+
+Portable version (USB flash drive)
+1. Extract the portable zip to a USB flash drive or any folder.
+2. Double-click VanishBrowser.exe. There is no install step.
+3. Settings, filter lists, logs and temporary runtime folders stay in the
+   VanishData folder next to VanishBrowser.exe. The portable folder is marked
+   with a portable.flag file, so nothing is written to the host computer.
+   Do not copy portable.flag into an installed folder.
+
+The Inno Setup script (scripts\vanish.iss) can build a classic setup.exe when
+Inno Setup 6+ is installed.
+
+Known limitations
+- Not code-signed yet. Windows SmartScreen may warn on first start.
+- The Chromium network service process runs without the Windows sandbox, as in
+  Chromium's default Windows configuration. Renderer processes run at Untrusted
+  integrity and the GPU process at Low.
+- Cosmetic ad filtering (element hiding) is not in version 1, except for the
+  built-in YouTube ad skipper.
+- The UI has automated checks but no human visual review yet.

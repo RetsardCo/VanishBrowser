@@ -1,0 +1,12 @@
+/target/
+/.scratch/
+/dist/
+/release/*.zip
+/release/*.exe
+/release/*-win64/
+/release/windows/stage/
+/.cloud-attachments/
+/.freebuff/
+**/*.rs.bk
+*.pdb
+*.log

@@ -1,0 +1,17 @@
+[package]
+name = "vanish-onefile"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "vanish-onefile"
+path = "src/main.rs"
+
+[dependencies]
+flate2 = "1.1"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { workspace = true, features = [
+  "Win32_Foundation", "Win32_UI_WindowsAndMessaging",
+] }
